@@ -3,788 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tagalog Language Reviewer - Interactive Flashcards</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #e3f2fd 0%, #c5cae9 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 16px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-            padding: 40px;
-        }
-
-        .header {
-            margin-bottom: 40px;
-        }
-
-        .header h1 {
-            color: #333;
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .header p {
-            color: #666;
-            font-size: 1.1rem;
-        }
-
-        .progress-section {
-            margin-bottom: 30px;
-        }
-
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 12px;
-            background: #e0e0e0;
-            border-radius: 6px;
-            overflow: hidden;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            border-radius: 6px;
-            transition: width 0.3s ease;
-            width: 0%;
-        }
-
-        .completion-message {
-            text-align: center;
-            color: #4caf50;
-            font-weight: bold;
-            margin-top: 10px;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .category-section {
-            margin-bottom: 30px;
-        }
-
-        .category-section label {
-            display: block;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 8px;
-        }
-
-        .category-select {
-            width: 100%;
-            padding: 12px 16px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 16px;
-            background: white;
-            color: #333;
-            cursor: pointer;
-        }
-
-        .category-select:focus {
-            outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
-        }
-
-        .flashcard {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            border-radius: 16px;
-            padding: 40px;
-            margin-bottom: 30px;
-            min-height: 350px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-
-        .card-counter {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            background: rgba(255,255,255,0.2);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .card-category {
-            position: absolute;
-            top: 16px;
-            left: 16px;
-            background: rgba(255,255,255,0.2);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .card-content {
-            text-align: center;
-            width: 100%;
-        }
-
-        .card-content-box {
-            background: rgba(255,255,255,0.1);
-            border-radius: 12px;
-            padding: 30px;
-            margin-bottom: 20px;
-            backdrop-filter: blur(10px);
-        }
-
-        .card-title {
-            font-size: 1.3rem;
-            font-weight: 600;
-            margin-bottom: 20px;
-        }
-
-        .card-text {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            white-space: pre-line;
-        }
-
-        .show-answer-btn {
-            background: white;
-            color: #667eea;
-            border: none;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin: 0 auto;
-        }
-
-        .show-answer-btn:hover {
-            background: #f5f5f5;
-            transform: translateY(-1px);
-        }
-
-        .navigation {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-
-        .nav-btn {
-            padding: 12px 24px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .nav-btn:hover:not(:disabled) {
-            transform: translateY(-1px);
-        }
-
-        .nav-btn:disabled {
-            background: #ccc !important;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .prev-btn {
-            background: #666;
-            color: white;
-        }
-
-        .prev-btn:hover:not(:disabled) {
-            background: #555;
-        }
-
-        .next-btn {
-            background: #667eea;
-            color: white;
-        }
-
-        .next-btn:hover:not(:disabled) {
-            background: #5a67d8;
-        }
-
-        .reset-btn {
-            background: #ff9800;
-            color: white;
-        }
-
-        .reset-btn:hover {
-            background: #f57c00;
-        }
-
-        .study-tips {
-            background: linear-gradient(135deg, #f1f8e9 0%, #e3f2fd 100%);
-            border-radius: 12px;
-            padding: 30px;
-            margin-top: 30px;
-        }
-
-        .study-tips h3 {
-            color: #333;
-            font-size: 1.2rem;
-            margin-bottom: 15px;
-        }
-
-        .study-tips ul {
-            list-style: none;
-            color: #555;
-        }
-
-        .study-tips li {
-            margin-bottom: 8px;
-            padding-left: 20px;
-            position: relative;
-        }
-
-        .study-tips li:before {
-            content: "•";
-            color: #4caf50;
-            font-weight: bold;
-            position: absolute;
-            left: 0;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 20px;
-            }
-            
-            .header h1 {
-                font-size: 2rem;
-            }
-            
-            .flashcard {
-                padding: 20px;
-                min-height: 300px;
-            }
-            
-            .navigation {
-                flex-direction: column;
-                gap: 15px;
-            }
-            
-            .nav-btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-    </style>
+    <title>Document</title>
+    <link rel="stylesheet" href="project1.css">
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1>📚 Tagalog Language Reviewer</h1>
-            <p>Interactive Flashcard System</p>
-        </header>
+    <main>
 
-        <!-- Progress Section -->
-        <div class="progress-section">
-            <div class="progress-info">
-                <span style="font-weight: 600; color: #333;">Progress</span>
-                <span id="progress-text" style="color: #666;">0/0 cards</span>
+        <div class="carousel-controls">
+            <button class="carousel-btn" id="prevBtn">← Previous</button>
+            <button class="carousel-btn" id="nextBtn">Next →</button>
+        </div>
+
+        <div class="header">
+            <h1>BioData Form</h1>
+        <p>Please complete the information below or submit a resume or via.</p>
+        </div>
+        <div class="personal-info">
+            <div class="personal-row">
+                <span>Name: </span> <span id="name"></span>
             </div>
-            <div class="progress-bar">
-                <div id="progress-fill" class="progress-fill"></div>
+            <div class="personal-row">
+                <span>Telephone: </span> <span id="telephone"></span>
             </div>
-            <div id="completion-message" class="completion-message">
-                🏆 Congratulations! All cards completed!
+            <div class="personal-row">
+                <span>Address: </span> <span id="address"></span>
             </div>
-        </div>
-
-        <!-- Category Filter -->
-        <div class="category-section">
-            <label for="category-select">Category:</label>
-            <select id="category-select" class="category-select">
-                <option value="all">All Categories</option>
-            </select>
-        </div>
-
-        <!-- Flashcard -->
-        <div class="flashcard">
-            <div id="card-counter" class="card-counter">1 / 1</div>
-            <div id="card-category" class="card-category">Category</div>
-            
-            <div class="card-content">
-                <div class="card-content-box">
-                    <h3 id="card-title" class="card-title">Question:</h3>
-                    <div id="card-text" class="card-text">Loading...</div>
-                </div>
-                
-                <button id="show-answer-btn" class="show-answer-btn">
-                    👁️ Show Answer
-                </button>
+            <div class="personal-row">
+                <span>E-mail: </span> <span id="email"></span>
             </div>
-        </div>
 
-        <!-- Navigation -->
-        <div class="navigation">
-            <button id="prev-btn" class="nav-btn prev-btn">
-                ← Previous
-            </button>
-
-            <button id="reset-btn" class="nav-btn reset-btn">
-                🔄 Reset
-            </button>
-
-            <button id="next-btn" class="nav-btn next-btn">
-                Next →
-            </button>
-        </div>
-
-        <!-- Study Tips -->
-        <div class="study-tips">
-            <h3>📚 Study Tips:</h3>
-            <ul>
-                <li>Try to answer each question before revealing the answer</li>
-                <li>Use the category filter to focus on specific topics</li>
-                <li>Review completed cards multiple times for better retention</li>
-                <li>Take breaks between study sessions</li>
-                <li>Practice active recall by explaining concepts out loud</li>
-            </ul>
-        </div>
     </div>
+    <h1>Education:</h1>
+    <div class="education-header">
+        <div>Institution</div>
+        <div>Degree/Certificate Received</div>
+        <div>Area of Study</div>
+    </div>
+    <div class="education-table">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="education-table">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="education-table">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <h1>Employment History:</h1>
+    <div class="employment-header">
+        <div>Organization</div>
+        <div>Dates</div>
+        <div>Job Title</div>
+    </div>
+    <div class="employment-table">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="employment-table">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <div class="employment-table">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+    <p><b>Professional Affiliations, Licensures, & Certificates:</b> List all relevant to radiologic technology</p>
+    <div class="professional-row"></div>
+    <div class="professional-row"></div>
+    <div class="professional-row"></div>
 
-    <script>
-        // Flashcards Data
-        const flashcards = [
-            // A. Tula tungkol sa "loob" at wika
-            {
-                category: 'Loob at Wika',
-                question: 'Ano ang kahulugan ng "loob" sa konteksto ng Pilipinong kultura?',
-                answer: 'Ginagamit sa iba\'t ibang konteksto tulad ng kapalagayang-loob, katapatang-loob, utang na loob, kaloob-looban.',
-                type: 'concept'
-            },
-            {
-                category: 'Loob at Wika',
-                question: 'Paano inilarawan ang wika sa tula?',
-                answer: 'Wika ay "tulay na tuloy-tuloy" na nag-uugnay sa puso at utak ng Pilipino.',
-                type: 'concept'
-            },
+    <p><b>Other: </b> awards, service, special interests</p>
+    <div class="others-row"></div>
+    <div class="others-row"></div>
+    <div class="others-row"></div>
 
-            // B. Sawikaan
-            {
-                category: 'Sawikaan',
-                question: 'Ano ang Sawikaan at sino ang nag-itaguyod nito?',
-                answer: 'Itinataguyod ng Filipinas Institute of Translation (FIT). Nagsimula noong 2004, patuloy hanggang ngayon.',
-                type: 'institution'
-            },
-            {
-                category: 'Sawikaan',
-                question: 'Ano ang tatlong layunin ng Sawikaan?',
-                answer: '1. Piliin ang Salita ng Taon na sumasalamin sa diskurso ng sambayanan\n2. Himukin ang mga Pilipino na pag-isipan ang mga isyu sa politika, kultura, kasaysayan, at sosyolohiya\n3. Magbigay ng worksyap para pagdadalumat ng mga salita',
-                type: 'concept'
-            },
-            {
-                category: 'Sawikaan',
-                question: 'Ano ang apat na katangian ng mga salitang itinatampok sa Sawikaan?',
-                answer: '1. Bagong imbento\n2. Bagong hiram mula sa katutubo/banyaga\n3. Lumang salita na nagbago ang kahulugan\n4. Patay na salitang muling binuhay',
-                type: 'classification'
-            },
+    <p><b>Optional Summary Statement: </b> Highlight strongest skills and area of rofessional expertise</p>
+    <div class="optional"></div>
+    <div class="optional"></div>
+    <div class="optional"></div>
 
-            // C. Canvass (2004)
-            {
-                category: 'Salita ng Taon',
-                question: 'Sino ang tinalakay ang salitang "Canvass" bilang Salita ng Taon 2004?',
-                answer: 'Randy David',
-                type: 'person'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Ano ang tatlong kahulugan ng "Canvass" ayon kay Randy David?',
-                answer: '1. Telang gamit sa pagpipinta o trapal\n2. Pangangalap ng pinakamainam na produkto o serbisyo\n3. Canvass bilang instrumento ng katiwalian sa eleksiyon',
-                type: 'definition'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Ano ang dating kahulugan ng "canvassing"?',
-                answer: 'Maingat na pagsiyasat sa dokumento para tiyaking tunay, at talakayan bilang bahagi ng pagtatasa ng katunayan ng mga dokumento.',
-                type: 'definition'
-            },
-
-            // Huweteng (2005)
-            {
-                category: 'Salita ng Taon',
-                question: 'Sino ang nag-present ng "Huweteng" bilang Salita ng Taon 2005?',
-                answer: 'Roberto Añonuevo',
-                type: 'person'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Paano nakaapekto ang huweteng sa tatlong aspeto ng buhay Pilipino?',
-                answer: 'Politika: Binabago ang ugnayang pangkapangyarihan\nEkonomiya: Malaking kita mula sa huweteng\nKultura: Nagbibigay ng pag-asa ngunit sinisira ang mga halaga',
-                type: 'analysis'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Magbigay ng limang salitang naiimbento kaugnay ng huweteng.',
-                answer: 'balato, bangka, kabo, kobrador, tamà, tayâ, porsyento, tambyolo, tumbók',
-                type: 'vocabulary'
-            },
-
-            // Lobat (2006)
-            {
-                category: 'Salita ng Taon',
-                question: 'Sino ang nag-present ng "Lobat" bilang Salita ng Taon 2006 at ano ang pinagmulan nito?',
-                answer: 'Jelson Capilos. Pinagmulan: mula sa Ingles na "low battery"',
-                type: 'person'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Ano ang metaporikal na kahulugan ng "lobat"?',
-                answer: 'Pagiging pagód, nawawalan ng gana o lakas. Simbolo ng technological dehumanization: nagiging parang makina ang tao.',
-                type: 'analysis'
-            },
-
-            // Wangwang (2012)
-            {
-                category: 'Salita ng Taon',
-                question: 'Sino ang nag-present ng "Wangwang" bilang Salita ng Taon 2012?',
-                answer: 'David Michael San Juan',
-                type: 'person'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Ano ang literal at kolokyal na kahulugan ng "wangwang"?',
-                answer: 'Literal: tunog ng sirena (onomatopiya)\nKolokyal: Simbolo ng pribilehiyo sa trapiko at representasyon ng kapangyarihan at abuso',
-                type: 'definition'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Paano ginamit ni San Juan ang mga talumpati ni Pres. Aquino III para sa "wangwang"?',
-                answer: 'Pangngalan: "naghahari-hariang de-wangwang"\nPang-uri: "walang wangwang"\nPandiwa: "magwangwang tayo"',
-                type: 'grammar'
-            },
-
-            // Selfie (2014)
-            {
-                category: 'Salita ng Taon',
-                question: 'Sino ang nag-present ng "Selfie" bilang Salita ng Taon 2014?',
-                answer: 'Jose Javier Reyes at Noel Ferrer',
-                type: 'person'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Kailan unang nabanggit ang "selfie" at saan ito nai-post?',
-                answer: 'Unang nabanggit noong 2002 sa isang inuman; nai-post sa ABC Online (Setyembre 13, 2002)',
-                type: 'history'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Ano ang mga malalim na gamit ng selfie sa Pilipinas?',
-                answer: 'Pagpapakita ng kabuhayan, pag-uulat ng pangyayari, pagtulong sa mga biktima ng sakuna, instrumento ng panawagang politikal',
-                type: 'application'
-            },
-
-            // Fotobam (2016)
-            {
-                category: 'Salita ng Taon',
-                question: 'Sino ang nag-present ng "Fotobam" bilang Salita ng Taon 2016 at ano ang pinagmulan nito?',
-                answer: 'Michael Charleston Chua. Hango sa Ingles na "photobomb"',
-                type: 'person'
-            },
-            {
-                category: 'Salita ng Taon',
-                question: 'Ano ang konteksto ng "fotobam" at anong halimbawa ang nabanggit?',
-                answer: 'Kontrobersya sa pagitan ng negosyo at pamanang kultural. Halimbawa: Rizal Monument vs. Torre de Manila',
-                type: 'example'
-            },
-
-            // Safety
-            {
-                category: 'Salita ng Taon',
-                question: 'Ano ang mga negatibong anyo ng "safety" na nabanggit?',
-                answer: 'Panghihimasok sa pribadong buhay, demolisyon sa tirahan ng mahihirap, pagpigil sa demonstrasyon, pagkawala ng mga mamamayan',
-                type: 'analysis'
-            },
-
-            // Ambagan
-            {
-                category: 'Ambagan',
-                question: 'Sino ang nag-konsepto ng Ambagan noong 2014?',
-                answer: 'Galileo Zafra',
-                type: 'person'
-            },
-            {
-                category: 'Ambagan',
-                question: 'Ano ang layunin ng Ambagan?',
-                answer: 'Pagyamanin at palaganapin ang wikang Filipino gamit ang iba\'t ibang wika at diyalekto sa bansa',
-                type: 'concept'
-            },
-            {
-                category: 'Ambagan',
-                question: 'Sino-sino ang mga tumugon mula sa Luzon sa Ambagan?',
-                answer: 'Manuel Dulawan (Ifugao), Purificacion Delima (Ilokano), Ma. Crisanta Nelmida-Flores (Pangasinan), Albina Pecson (Kapampangan), Roberto Anonuevo (Tagalog), Abdon Balde Jr. (Bikol)',
-                type: 'people'
-            },
-
-            // Mga Salita mula sa Kankanaey
-            {
-                category: 'Ambagan - Kankanaey',
-                question: 'Ano ang kahulugan ng "lá.mi.gas"?',
-                answer: 'Malulusog at mabubuting uri ng butil ng palay',
-                type: 'vocabulary'
-            },
-            {
-                category: 'Ambagan - Kankanaey',
-                question: 'Ano ang kahulugan ng "lí.nás"?',
-                answer: 'Proseso ng paghihiwalay ng lamigas sa uhay sa pamamagitan ng pagkiskis ng paa ("sayaw ng paa" sa palay)',
-                type: 'vocabulary'
-            },
-            {
-                category: 'Ambagan - Kankanaey',
-                question: 'Ano ang kahulugan ng "lím.bük"?',
-                answer: 'Bigas na sinangag mula sa bagong ani na palay; tradisyon bilang pasasalamat',
-                type: 'vocabulary'
-            },
-            {
-                category: 'Ambagan - Kankanaey',
-                question: 'Ano ang kahulugan ng "pa.nûd.lak"?',
-                answer: 'Ritwal bago ang pagbubungkal/pagtatanim',
-                type: 'vocabulary'
-            },
-            {
-                category: 'Ambagan - Kankanaey',
-                question: 'Ano ang kahulugan ng "wá.yáng"?',
-                answer: 'Bukas at malawak na lupain; parang; lugar na pwedeng laruan o pastulan',
-                type: 'vocabulary'
-            },
-
-            // 1987 Konstitusyon
-            {
-                category: 'Konstitusyon at Pagsasalin',
-                question: 'Ano ang nakatakda sa Artikulo XIV, Seksyon VI ng 1987 Konstitusyon?',
-                answer: 'Ang wikang pambansa ng Pilipinas ay Filipino. Dapat itong payabungin at pagyamanin mula sa umiiral na mga wika sa bansa.',
-                type: 'law'
-            },
-            {
-                category: 'Konstitusyon at Pagsasalin',
-                question: 'Ano ang apat na hakbang sa pagsasalin ayon sa UP-SWF (1994)?',
-                answer: '1. Pagtutumbas ng salita (Tagalog/katutubong wika)\n2. Panghihiram mula sa Espanyol\n3. Panghihiram mula sa Ingles\n4. Paglikha ng mga bagong salita',
-                type: 'process'
-            },
-            {
-                category: 'Konstitusyon at Pagsasalin',
-                question: 'Magbigay ng mga halimbawa ng pagtutumbas sa mga katutubong wika.',
-                answer: 'Wild → ilahas (Ilonggo)\nSurface → rabaw (Ilokano)\nCoral reef → tangrib (Ilokano)',
-                type: 'example'
-            },
-
-            // Mga Uri ng Diksyonaryo
-            {
-                category: 'Diksyonaryo',
-                question: 'Ano ang tatlong uri ng diksyonaryo na nabanggit?',
-                answer: '1. Diksyonaryong Monolinggwal (isang wika)\n2. Diksyonaryong Bilinggwal (dalawang wika)\n3. Diksyonaryong Trilinggwal (tatlong wika)',
-                type: 'classification'
-            },
-            {
-                category: 'Diksyonaryo',
-                question: 'Ano ang halimbawa ng Diksyonaryong Espesyalisado?',
-                answer: 'English-Filipino Legal Dictionary ni Judge Cezar C. Peralejo',
-                type: 'example'
-            },
-
-            // Neolohismo
-            {
-                category: 'Neolohismo',
-                question: 'Ano ang kahulugan ng Neolohismo at saan ito pinagmulan?',
-                answer: 'Bagong salita o katawagan na nililikha upang ipahayag ang bagong konsepto. Pinagmulan: Griyego - neo ("bago"), logos ("salita"), hulaping -ismos.',
-                type: 'definition'
-            },
-            {
-                category: 'Neolohismo',
-                question: 'Ano ang tatlong dahilan ng paglitaw ng Neolohismo?',
-                answer: '1. Pag-unlad ng siyensiya at teknolohiya\n2. Pagbabago sa kultura, tradisyon, at paniniwala\n3. Mabilisang komunikasyon',
-                type: 'concept'
-            },
-
-            // Mga Uri ng Neolohismo
-            {
-                category: 'Uri ng Neolohismo',
-                question: 'Magbigay ng mga halimbawa ng kombinasyon ng mga bahagi ng salita.',
-                answer: 'tapsilog (tapa + sinangag + itlog), tocilog, amboy (American boy), punlay (punla ng buhay), altanghap, tabogo, FilAm',
-                type: 'example'
-            },
-            {
-                category: 'Uri ng Neolohismo',
-                question: 'Magbigay ng mga halimbawa ng akronim o daglat.',
-                answer: 'USB (Universal Serial Bus), CCTV, CD, RAM, UP, DLSU, PUP, UST, ADMU, DPWH, DOH, DND',
-                type: 'example'
-            },
-            {
-                category: 'Uri ng Neolohismo',
-                question: 'Magbigay ng mga halimbawa ng lumang salita na may bagong kahulugan.',
-                answer: 'Hataw (mahusay), Hugot (matinding pahayag ng damdamin), Bato (shabu), Hanep (paghanga), Nganga (dismaya)',
-                type: 'example'
-            },
-            {
-                category: 'Uri ng Neolohismo',
-                question: 'Magbigay ng mga halimbawa ng paggamit ng pangngalang pantangi.',
-                answer: 'Na-Duterte (naloko sa pangako), DDS (tagasuporta ni Duterte), Noynoying, Dutertismo, in-Ondoy, na-Yolanda, ipa-Tulfo',
-                type: 'example'
-            }
-        ];
-
-        // Application State
-        let currentCard = 0;
-        let showAnswer = false;
-        let studiedCards = new Set();
-        let selectedCategory = 'all';
-        let filteredCards = [...flashcards];
-
-        // DOM Elements
-        const progressFill = document.getElementById('progress-fill');
-        const progressText = document.getElementById('progress-text');
-        const completionMessage = document.getElementById('completion-message');
-        const categorySelect = document.getElementById('category-select');
-        const cardCounter = document.getElementById('card-counter');
-        const cardCategory = document.getElementById('card-category');
-        const cardTitle = document.getElementById('card-title');
-        const cardText = document.getElementById('card-text');
-        const showAnswerBtn = document.getElementById('show-answer-btn');
-        const prevBtn = document.getElementById('prev-btn');
-        const nextBtn = document.getElementById('next-btn');
-        const resetBtn = document.getElementById('reset-btn');
-
-        // Initialize App
-        function init() {
-            populateCategories();
-            updateDisplay();
-            bindEvents();
-        }
-
-        function populateCategories() {
-            const categories = ['all', ...new Set(flashcards.map(card => card.category))];
-            categories.forEach(category => {
-                if (category !== 'all') {
-                    const option = document.createElement('option');
-                    option.value = category;
-                    option.textContent = category;
-                    categorySelect.appendChild(option);
-                }
-            });
-        }
-
-        function updateDisplay() {
-            // Update filtered cards
-            filteredCards = selectedCategory === 'all' 
-                ? [...flashcards] 
-                : flashcards.filter(card => card.category === selectedCategory);
-
-            // Reset current card if necessary
-            if (currentCard >= filteredCards.length) {
-                currentCard = 0;
-            }
-
-            // Update progress
-            const progress = (studiedCards.size / filteredCards.length) * 100;
-            progressFill.style.width = progress + '%';
-            progressText.textContent = `${studiedCards.size}/${filteredCards.length} cards`;
-            
-            if (progress === 100) {
-                completionMessage.style.opacity = '1';
-            } else {
-                completionMessage.style.opacity = '0';
-            }
-
-            // Update card display
-            if (filteredCards.length > 0) {
-                const card = filteredCards[currentCard];
-                cardCounter.textContent = `${currentCard + 1} / ${filteredCards.length}`;
-                cardCategory.textContent = card.category;
-                cardTitle.textContent = showAnswer ? 'Answer:' : 'Question:';
-                cardText.textContent = showAnswer ? card.answer : card.question;
-                showAnswerBtn.innerHTML = showAnswer ? '🙈 Hide Answer' : '👁️ Show Answer';
-            }
-
-            // Update navigation buttons
-            prevBtn.disabled = currentCard === 0;
-            nextBtn.disabled = currentCard >= filteredCards.length - 1;
-        }
-
-        function bindEvents() {
-            showAnswerBtn.addEventListener('click', toggleAnswer);
-            prevBtn.addEventListener('click', prevCard);
-            nextBtn.addEventListener('click', nextCard);
-            resetBtn.addEventListener('click', resetProgress);
-            categorySelect.addEventListener('change', handleCategoryChange);
-        }
-
-        // Handle Show/Hide Answer
-        function toggleAnswer() {
-            showAnswer = !showAnswer;
-            updateDisplay();
-        }
-
-        // Go to Previous Card
-        function prevCard() {
-            if (currentCard > 0) {
-                currentCard--;
-                showAnswer = false;
-                updateDisplay();
-            }
-        }
-
-        // Go to Next Card
-        function nextCard() {
-            if (currentCard < filteredCards.length - 1) {
-                currentCard++;
-                showAnswer = false;
-                studiedCards.add(filteredCards[currentCard - 1]); // mark the previous as studied
-                updateDisplay();
-            }
-        }
-
-        // Reset Progress
-        function resetProgress() {
-            studiedCards.clear();
-            currentCard = 0;
-            showAnswer = false;
-            updateDisplay();
-        }
-
-        // Handle Category Change
-        function handleCategoryChange(e) {
-            selectedCategory = e.target.value;
-            currentCard = 0;
-            showAnswer = false;
-            studiedCards.clear();
-            updateDisplay();
-        }
-
-        // Initialize the app on page load
-        window.addEventListener('DOMContentLoaded', init);
-    </script>
+    <p><b>Thank you! Please return this form along with the ARRT Exam Development Activity<br>Preference Form via: fax(651)681-3298; or mail to ARRT,Attn Psychometric Services, 1255<br>
+    Northland Dr.,St. Paul, MN 55120
+    </b></p>
+    </main>
+    <script src="index.js"></script>
 </body>
 </html>
+
