@@ -1,100 +1,36 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Film Introduction Reviewer: Flashcards Carousel</title>
     <link rel="stylesheet" href="project1.css">
 </head>
 <body>
-    <main>
+    <h1>Film Introduction Reviewer</h1>
 
-        <div class="carousel-controls">
-            <button class="carousel-btn" id="prevBtn">← Previous</button>
-            <button class="carousel-btn" id="nextBtn">Next →</button>
+    <h2>Flashcards Carousel</h2>
+    <p>Click the card to flip it • Use arrows or swipe to move between terms</p>
+
+    <div class="carousel-container">
+        <button class="carousel-btn prev" id="prev-btn">←</button>
+        
+        <div class="carousel" id="carousel">
+            <!-- Flashcards will be inserted here -->
         </div>
+        
+        <button class="carousel-btn next" id="next-btn">→</button>
+    </div>
 
-        <div class="header">
-            <h1>BioData Form</h1>
-        <p>Please complete the information below or submit a resume or via.</p>
-        </div>
-        <div class="personal-info">
-            <div class="personal-row">
-                <span>Name: </span> <span id="name"></span>
-            </div>
-            <div class="personal-row">
-                <span>Telephone: </span> <span id="telephone"></span>
-            </div>
-            <div class="personal-row">
-                <span>Address: </span> <span id="address"></span>
-            </div>
-            <div class="personal-row">
-                <span>E-mail: </span> <span id="email"></span>
-            </div>
+    <div class="carousel-indicators" id="indicators"></div>
 
-    </div>
-    <h1>Education:</h1>
-    <div class="education-header">
-        <div>Institution</div>
-        <div>Degree/Certificate Received</div>
-        <div>Area of Study</div>
-    </div>
-    <div class="education-table">
-        <div></div>
-        <div></div>
-        <div></div>
-    </div>
-    <div class="education-table">
-        <div></div>
-        <div></div>
-        <div></div>
-    </div>
-    <div class="education-table">
-        <div></div>
-        <div></div>
-        <div></div>
-    </div>
-    <h1>Employment History:</h1>
-    <div class="employment-header">
-        <div>Organization</div>
-        <div>Dates</div>
-        <div>Job Title</div>
-    </div>
-    <div class="employment-table">
-        <div></div>
-        <div></div>
-        <div></div>
-    </div>
-    <div class="employment-table">
-        <div></div>
-        <div></div>
-        <div></div>
-    </div>
-    <div class="employment-table">
-        <div></div>
-        <div></div>
-        <div></div>
-    </div>
-    <p><b>Professional Affiliations, Licensures, & Certificates:</b> List all relevant to radiologic technology</p>
-    <div class="professional-row"></div>
-    <div class="professional-row"></div>
-    <div class="professional-row"></div>
+    <!-- Quiz section remains the same -->
+    <h2>Quiz</h2>
+    <form id="quiz-form"></form>
+    <button id="submit-quiz">Submit Quiz</button>
+    <div id="result"></div>
 
-    <p><b>Other: </b> awards, service, special interests</p>
-    <div class="others-row"></div>
-    <div class="others-row"></div>
-    <div class="others-row"></div>
-
-    <p><b>Optional Summary Statement: </b> Highlight strongest skills and area of rofessional expertise</p>
-    <div class="optional"></div>
-    <div class="optional"></div>
-    <div class="optional"></div>
-
-    <p><b>Thank you! Please return this form along with the ARRT Exam Development Activity<br>Preference Form via: fax(651)681-3298; or mail to ARRT,Attn Psychometric Services, 1255<br>
-    Northland Dr.,St. Paul, MN 55120
-    </b></p>
-    </main>
     <script src="index.js"></script>
 </body>
 </html>
-
